@@ -1,0 +1,6 @@
+Indikator,Nilai_Sebelum (%),Keterangan
+Completeness Rate (Kelengkapan Sel),96.61,"3,691,055 dari 3,820,480 sel terisi"
+Uniqueness Rate (Keunikan Baris),73.2,"87,396 dari 119,390 baris unik"
+Validity Rate (Validitas Domain & Logika),99.31,"118,564 dari 119,390 baris valid"
+Consistency Rate (Konsistensi Kategori & ISO),97.95,"116,946 dari 119,390 baris konsisten"
+Data Type Conformity Rate (Kesesuaian Tipe Data),50.0,16 dari 32 kolom bertipe sesuai

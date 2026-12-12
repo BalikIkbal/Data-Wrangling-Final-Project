@@ -1,0 +1,13 @@
+Check_ID,Check_Name,Category,Status,Failed_Count,Details
+VAL-01,Required Columns Exist,Schema,PASS,0,Semua 42 kolom wajib tersedia
+VAL-02,Zero Missing Values,Completeness,PASS,0,0 nilai missing di seluruh dataset
+VAL-03,Correct Data Types,Schema & Types,PASS,0,Seluruh tipe data target sesuai
+VAL-04,Numeric Domain Constraints,Domain Validity,PASS,0,Semua nilai numerik berada dalam rentang domain yang valid
+VAL-05,Business Logic Validity,Business Rules,PASS,0,"Seluruh baris memenuhi total_guests > 0, total_nights > 0, dan waiting_list <= lead_time"
+VAL-06,Cancellation vs. Reservation Status Consistency,Cross-Column Logic,PASS,0,Seluruh baris konsisten antara is_canceled dan reservation_status
+VAL-07,Category & ISO-3 Format Consistency,Standardization,PASS,0,"meal hanya berisi {BB, HB, FB, SC} dan country seluruhnya berformat ISO-3"
+VAL-08,Uniqueness & Duplicate Resolution,Uniqueness,FAIL,1,"Exact duplicates: 0, subset duplicates: 1"
+VAL-09,Derived Guest & Stay Consistency,Derived Variables,PASS,0,"total_guests, total_nights, dan total_stay_days konsisten dengan kolom sumber"
+VAL-10,Derived Revenue & Date Consistency,Derived Variables,PASS,0,estimated_revenue dan arrival_date konsisten dengan komponen pembentuknya
+VAL-11,Outlier Flag Integrity,Outlier Handling,PASS,0,"Kolom potential_error & potential_duplicate valid dan semua anomali domain (adr>5000, adults>10, children>5, babies>5) tertandai"
+VAL-12,Data Integration Structure Preservation,Integration,PASS,0,"H1 (40,060) + H2 (79,330) = 119,390 baris, hotels = 119,390 baris (32 kolom)"
