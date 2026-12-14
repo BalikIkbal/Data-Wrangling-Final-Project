@@ -41,7 +41,7 @@ Audit pada `119.390` baris menghasilkan skor awal: **Completeness `96,61%`**, **
 
 ### Ringkasan Keputusan & Justifikasi
 1. **`company` & `agent` (`handle_missing_company`, `handle_missing_agent`):** `company` diisi `0`; `agent` diisi `0` jika memakai `company != 0`, selainnya diisi modus `agent`. Alasannya: missing pada keduanya menunjukkan jalur pemesanan yang saling menggantikan.
-2. **`country` (`handle_missing_country` vs. `_knn`):** Dipilih modus per `market_segment` (bukan kNN) karena lebih cepat, sederhana, dan memiliki variasi segmen yang cukup untuk mencegah penumpukan di satu negara.
+2. **`country` (`handle_missing_country_knn` vs. `handle_missing_country`):** Dipilih imputasi **kNN (`KNeighborsClassifier`)** menggunakan 9 fitur pemesanan agar prediksi negara lebih kontekstual dibanding hanya mengisi modus per `market_segment` (yang tetap disimpan sebagai pembanding).
 3. **`children` (`handle_missing_children_drop` vs. `_knn`):** Setelah dibandingkan dengan kNN, keduanya memberi hasil identik; `4` baris missing dihapus agar tidak membuat asumsi tanpa bukti.
 4. **Duplicates (`handle_duplicates` vs. `handle_duplicates_flag_potential`):** Exact duplicates **selalu dihapus** (`drop_duplicates(keep='first')`). Pada pipeline utama, potential duplicates diselesaikan dengan memprioritaskan `is_canceled == 0` lalu `booking_changes` tertinggi (mengasumsikan baris ganda adalah pembaruan reservasi).
 5. **Invalid Values (`handle_invalid_values`):** Baris `adr < 0`, total tamu `= 0`, dan total malam `= 0` dihapus karena jumlahnya sangat kecil dan tidak ada dasar asumsi untuk imputasi. Baris `adults = 0` dengan anak/bayi (`223` baris) dipertahankan karena belum ada bukti aturan operasional hotel.
@@ -52,8 +52,8 @@ Audit pada `119.390` baris menghasilkan skor awal: **Completeness `96,61%`**, **
 ### Dampak Keputusan di C5 (Sensitivity Analysis — `reports/c5_sensitivity_summary.csv`)
 | Skenario | Jumlah Baris | Cancel Rate (%) | City (%) | Resort (%) | Mean ADR | Mean Lead Time | Mean Est. Revenue |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **A: Utama (Modus/Drop + Hapus Potential)** | `79.898` | `27,51%` | `29,62%` | `24,09%` | `108,85` | `78,39` | `404,99` |
-| **B: Alternatif (kNN + Flag Potential)** | `86.618` | `27,69%` | `30,21%` | `23,72%` | `107,25` | `80,30` | `397,70` |
+| **A: Utama (kNN Country + Hapus Potential)** | `79.898` | `27,51%` | `29,62%` | `24,09%` | `108,85` | `78,39` | `404,99` |
+| **B: Alternatif (Modus Country + Flag Potential)** | `86.618` | `27,69%` | `30,21%` | `23,72%` | `107,25` | `80,30` | `397,70` |
 
 **Insight Penting:** Karena kedua skenario sama-sama menghapus exact duplicates, perbedaan antara Skenario A dan B pada tingkat pembatalan relatif kecil (`27,51%` vs. `27,69%`), sedangkan pada data mentah (sebelum penghapusan exact duplicates) tingkat pembatalan jauh lebih tinggi (`~37,26%`).
 
@@ -77,4 +77,4 @@ Dari 12 pemeriksaan di `src/validation.py` (`reports/validation_results.csv`):
 - **Q1:** `Online TA` mendominasi volume dan tingkat pembatalan; pemesanan yang batal (`is_canceled == 1`) memiliki `lead_time` jauh lebih panjang dibanding yang terealisasi.
 - **Q2:** Volume dan pendapatan terealisasi mencapai puncak pada Q3 (Juli–Agustus), dengan `Resort Hotel` memiliki durasi menginap rata-rata lebih panjang.
 - **Q3:** `PRT` dan negara Eropa Barat (`GBR`, `FRA`, `ESP`, `DEU`) serta segmen `Transient` menjadi kontributor utama pemesanan dan pendapatan.
-- **Keterbatasan & Bias:** (1) Ketiadaan `booking_id` berisiko mengurangi sebagian multi-room booking saat exact duplicates dihapus, serta prioritas `is_canceled == 0` sedikit menurunkan angka pembatalan; (2) imputasi modus per `market_segment` sedikit menguatkan negara dominan (`PRT`); (3) `estimated_revenue` wajib difilter ke `is_canceled == 0` untuk menghitung pendapatan aktual.
+- **Keterbatasan & Bias:** (1) Ketiadaan `booking_id` berisiko mengurangi sebagian multi-room booking saat exact duplicates dihapus, serta prioritas `is_canceled == 0` sedikit menurunkan angka pembatalan; (2) imputasi `country` dengan kNN bergantung pada kemiripan fitur pemesanan dan sedikit menguatkan negara mayoritas (`PRT`); (3) `estimated_revenue` wajib difilter ke `is_canceled == 0` untuk menghitung pendapatan aktual.

@@ -162,7 +162,7 @@ def run_cleaning_pipeline(df, resolve_potential_duplicates=True):
     """Menjalankan seluruh langkah pembersihan C1 dan C2 secara berurutan."""
     result = handle_missing_company(df)
     result = handle_missing_agent(result)
-    result = handle_missing_country(result)
+    result = handle_missing_country_knn(result)
     result = handle_missing_children_drop(result)
     result = handle_duplicates(result, resolve_potential=resolve_potential_duplicates)
     result = handle_invalid_values(result)

@@ -85,7 +85,7 @@ def build_pipeline_diagram(output_path="figures/pipeline_function_architecture.p
     draw_node(ax, x_main, 11.0, w_main, h_main, "data/hotels.csv (Raw)", "119.390 baris × 32 kolom", "data")
     draw_node(ax, x_main, 9.9, w_main, h_main, "handle_missing_company(df)", "Isi missing company dengan 0", "cleaning")
     draw_node(ax, x_main, 8.8, w_main, h_main, "handle_missing_agent(df)", "Isi 0 jika company!=0, else modus", "cleaning")
-    draw_node(ax, x_main, 7.7, w_main, h_main, "handle_missing_country(df)", "Imputasi modus per market_segment", "cleaning")
+    draw_node(ax, x_main, 7.7, w_main, h_main, "handle_missing_country_knn(df)", "Imputasi kNN (KNeighborsClassifier)", "cleaning")
     draw_node(ax, x_main, 6.6, w_main, h_main, "handle_missing_children_drop(df)", "Hapus 4 baris missing children", "cleaning")
     draw_node(ax, x_main, 5.5, w_main, h_main, "handle_duplicates(df)", "Hapus exact & resolve potential dups", "cleaning")
     draw_node(ax, x_main, 4.4, w_main, h_main, "handle_invalid_values(df)", "Hapus adr<0, 0-tamu, 0-malam", "cleaning")
@@ -97,7 +97,7 @@ def build_pipeline_diagram(output_path="figures/pipeline_function_architecture.p
     for i in range(len(ys_main) - 1):
         draw_arrow(ax, x_main, ys_main[i] - h_main / 2, x_main, ys_main[i + 1] + h_main / 2)
 
-    draw_node(ax, x_alt, 7.7, 4.0, h_main, "handle_missing_country_knn(df)", "Alternatif C1/C5: KNeighborsClassifier", "alternative")
+    draw_node(ax, x_alt, 7.7, 4.0, h_main, "handle_missing_country(df)", "Alternatif C1/C5: Modus per market_segment", "alternative")
     draw_node(ax, x_alt, 6.6, 4.0, h_main, "handle_missing_children_knn(df)", "Alternatif C1/C5: KNeighborsRegressor", "alternative")
     draw_node(ax, x_alt, 5.5, 4.0, h_main, "handle_duplicates_flag_potential(df)", "Alternatif C2/C5: Flag potential_duplicate", "alternative")
 

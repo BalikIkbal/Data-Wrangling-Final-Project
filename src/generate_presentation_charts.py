@@ -12,7 +12,7 @@ from src.cleaning import (
     handle_missing_agent,
     handle_missing_children_drop,
     handle_missing_company,
-    handle_missing_country,
+    handle_missing_country_knn,
     handle_outliers,
 )
 from src.transformation import run_full_pipeline
@@ -140,7 +140,7 @@ def build_task_c_chart(hotels, output_path="figures/task_c_decisions_and_impact.
     """Membuat diagram keputusan preprocessing Task C beserta dampak kuantitatifnya."""
     df = handle_missing_company(hotels)
     df = handle_missing_agent(df)
-    df = handle_missing_country(df)
+    df = handle_missing_country_knn(df)
     df = handle_missing_children_drop(df)
     after_c1 = len(df)
 
@@ -169,7 +169,7 @@ def build_task_c_chart(hotels, output_path="figures/task_c_decisions_and_impact.
     ax1 = axes[0]
     stages = [
         "0. Raw Dataset (hotels.csv)",
-        "1. C1: Missing Values\n(company/agent=0, country=modus, drop 4 children)",
+        "1. C1: Missing Values\n(company/agent=0, country=kNN, drop 4 children)",
         "2. C2: Duplicates\n(drop exact & resolve potential dups)",
         "3. C2: Invalid Values\n(drop adr<0, 0-guests, 0-nights)",
         "4. C2: Standarisasi & Outliers\n(meal->SC, CN->CHN, flag potential_error)",
