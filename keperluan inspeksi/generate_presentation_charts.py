@@ -144,13 +144,13 @@ def build_task_c_chart(hotels, output_path="figures/task_c_decisions_and_impact.
     df = handle_missing_children_drop(df)
     after_c1 = len(df)
 
+    df = handle_inconsistent_categories(df)
     df = handle_duplicates(df)
     after_dup = len(df)
 
     df = handle_invalid_values(df)
     after_inv = len(df)
 
-    df = handle_inconsistent_categories(df)
     df = handle_incorrect_dtypes(df)
     df = handle_outliers(df)
     flagged_outliers = int(df["potential_error"].sum())

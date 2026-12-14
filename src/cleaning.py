@@ -164,9 +164,9 @@ def run_cleaning_pipeline(df, resolve_potential_duplicates=True):
     result = handle_missing_agent(result)
     result = handle_missing_country_knn(result)
     result = handle_missing_children_drop(result)
+    result = handle_inconsistent_categories(result)
     result = handle_duplicates(result, resolve_potential=resolve_potential_duplicates)
     result = handle_invalid_values(result)
-    result = handle_inconsistent_categories(result)
     result = handle_incorrect_dtypes(result)
     result = handle_outliers(result)
     return result

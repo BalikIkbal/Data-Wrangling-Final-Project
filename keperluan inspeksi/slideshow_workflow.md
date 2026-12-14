@@ -129,15 +129,15 @@
 
 ### Act IV: Task D — Validation & Quality Lift
 
-#### Slide 15: Automated Validation (`11/12 PASS`) & The `VAL-08` Catch
-- **Idea:** Automated checks proved schema/domain integrity and caught one subtle pipeline-order bug.
+#### Slide 15: Automated Validation (`12/12 PASS`)
+- **Idea:** Automated checks proved schema/domain integrity and caught a pipeline-order edge case (`VAL-08`) that was immediately resolved.
 - **On-Slide Content:**
-  - **11 `PASS`:** Schema (`42` cols), zero nulls, domain/business rules, `H1+H2` integration
-  - **1 `FAIL` (`VAL-08`):** `1` subset duplicate created because `'CN' → 'CHN'` ran *after* deduplication
-- **Speaker Note:** Actionable fix for next iteration: run category standardization before `handle_duplicates`.
+  - **12 `PASS`, `0 FAIL`:** Schema (`42` cols), zero nulls, domain/business rules, `H1+H2` integration, and `0` exact/subset duplicates
+  - **Fix Applied:** Moved `handle_inconsistent_categories` (`'CN' → 'CHN'`) before `handle_duplicates`
+- **Speaker Note:** Automated validation caught the 1-row subset duplicate caused by category standardization order, and reordering fixed it cleanly to `12/12 PASS`.
 
 #### Slide 16: Quality Lift — Before vs. After (Task D)
-- **Idea:** Every quality dimension reached `100%` (with `1` remaining `VAL-08` row noted).
+- **Idea:** Every quality dimension reached `100.0%` with `12/12` validation checks passing.
 - **On-Slide Content:**
   - Completeness: `96.61%` → **`100.0%`** (`+3.39%`)
   - Uniqueness: `73.20%` → **`100.0%`** (`+26.80%`)

@@ -62,8 +62,7 @@ Audit pada `119.390` baris menghasilkan skor awal: **Completeness `96,61%`**, **
 ## 5. Task D — Validasi Otomatis & Peningkatan Kualitas Data
 
 Dari 12 pemeriksaan di `src/validation.py` (`reports/validation_results.csv`):
-- **11 `PASS`**, **1 `FAIL` (`VAL-08`: 1 baris subset duplicate)**.
-  - *Mengapa muncul 1 baris pada `VAL-08`?* Karena `handle_inconsistent_categories` mengubah `country = 'CN'` → `'CHN'` **setelah** `handle_duplicates` dijalankan, sehingga ada 1 baris `'CN'` yang setelah menjadi `'CHN'` cocok dengan baris `'CHN'` lain pada 13 kolom kunci. Ini merupakan temuan validasi yang berguna jika urutan `handle_inconsistent_categories` ingin dipindah sebelum `handle_duplicates` di iterasi berikutnya.
+- **12 `PASS`**, **0 `FAIL`** — seluruh pemeriksaan validasi (`VAL-01` s.d. `VAL-12`) terpenuhi, termasuk `VAL-08` (`0` exact duplicates, `0` subset duplicates) setelah `handle_inconsistent_categories` (`'CN'` → `'CHN'`) dijalankan sebelum `handle_duplicates`.
 - **Perbandingan Sebelum vs. Sesudah (`reports/quality_comparison.csv`):**
   - Completeness: `96,61%` → **`100,0%`** (`+3,39%`)
   - Uniqueness: `73,20%` → **`100,0%`** (`+26,80%`)
